@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript DOM Practical</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3e8ff;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px #ccc;
+        }
+
+        h1, h2 {
+            color: #713c91;
+        }
+
+        button {
+            background: #8e44ad;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        input {
+            padding: 10px;
+            margin: 8px;
+            width: 80%;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+
+        li {
+            background: #eadcf5;
+            padding: 10px;
+            margin: 8px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .error {
+            color: red;
+        }
+
+        .success {
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>JavaScript DOM Manipulation</h1>
+
+    <!-- Counter -->
+    <div class="container">
+
+        <h2>Counter</h2>
+
+        <h1 id="count">0</h1>
+
+        <button onclick="increaseCount()">
+            Increase Counter
+        </button>
+
+    </div>
+
+
+    <!-- To-Do List -->
+    <div class="container">
+
+        <h2>To-Do List</h2>
+
+        <input type="text" id="taskInput"
+        placeholder="Enter a task">
+
+        <button onclick="addTask()">Add Task</button>
+
+        <ul id="taskList"></ul>
+
+        <p>Click on a task to remove it.</p>
+
+    </div>
+
+
+    <!-- Registration Form -->
+    <div class="container">
+
+        <h2>Registration Form</h2>
+
+        <form id="registerForm">
+
+            <input type="text" id="name"
+            placeholder="Enter Name">
+
+            <input type="email" id="email"
+            placeholder="Enter Email">
+
+            <input type="password" id="password"
+            placeholder="Enter Password">
+
+            <br>
+
+            <button type="submit">Register</button>
+
+        </form>
+
+        <p id="message"></p>
+
+    </div>
+
+
+    <script>
+
+        // 1. Counter Program
+
+        let count = 0;
+
+        function increaseCount() {
+            count++;
+            document.getElementById("count").innerText = count;
+        }
+
+
+        // 2. To-Do List Program
+
+        function addTask() {
+
+            let task = document.getElementById("taskInput").value;
+
+            if (task.trim() === "") {
+                alert("Please enter a task!");
+                return;
+            }
+
+            let li = document.createElement("li");
+
+            li.innerText = task;
+
+            li.onclick = function() {
+                li.remove();
+            };
+
+            document.getElementById("taskList").appendChild(li);
+
+            document.getElementById("taskInput").value = "";
+        }
+
+
+        // 3. Registration Form Validation
+
+        document.getElementById("registerForm").onsubmit = function(event) {
+
+            event.preventDefault();
+
+            let name = document.getElementById("name").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let password = document.getElementById("password").value.trim();
+
+            let message = document.getElementById("message");
+
+            if (name === "" || email === "" || password === "") {
+
+                message.innerText = "Error: All fields are required!";
+                message.className = "error";
+
+            }
+            else {
+
+                message.innerText = "Registration Successful!";
+                message.className = "success";
+
+            }
+
+        };
+
+    </script>
+
+</body>
+</html>
